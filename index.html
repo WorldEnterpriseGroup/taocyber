@@ -7,7 +7,8 @@
 
 	<!-- Stylesheets
 	============================================= -->
-	<link href="https://fonts.googleapis.com/css?family=Lato:300,400,400i,700|Raleway:300,400,500,600,700|Crete+Round:400i" rel="stylesheet" type="text/css" />
+	<link rel="preload" href="fonts/google/Raleway-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="css/google-fonts.css" type="text/css" />
 	<link rel="stylesheet" href="css/bootstrap.css" type="text/css" />
 	<link rel="stylesheet" href="style.css" type="text/css" />
 	<link rel="stylesheet" href="css/dark.css" type="text/css" />
@@ -17,6 +18,47 @@
 
 	<link rel="stylesheet" href="css/responsive.css" type="text/css" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="preload" href="images/landing/landing1.webp" as="image" type="image/webp" fetchpriority="high" />
+
+	<style>
+		/* images got intrinsic width/height attributes (CLS); keep their old height:auto sizing */
+		.clients-grid li a img, #snav-content1 img, .footer-logo { height: auto; }
+
+		/* First-paint layout = final layout. functions.js used to size the hero (data-height-*,
+		   .slider-parallax-inner) and centre its text (verticalMiddle) after the first paint, and the page
+		   hid all of that behind the animsition spinner (#wrapper opacity 0 until window.load). The same
+		   result in CSS, so the page can paint as it loads; the script's own inline values replace these
+		   with the identical numbers. Breakpoints are the jRespond ones in functions.js. */
+		#slider { height: 250px; }
+		@media (min-width: 576px) { #slider { height: 300px; } }
+		@media (min-width: 768px) {
+			#slider { height: 400px; }
+			#slider .slider-parallax-inner { height: 400px; }
+		}
+		@media (min-width: 992px) {
+			#slider { height: 500px; }
+			#slider .slider-parallax-inner { height: 500px; }
+		}
+		@media (min-width: 1200px) {
+			#slider { height: 600px; }
+			#slider .slider-parallax-inner { height: 600px; }
+		}
+		/* the rotating word is only the first of the list until Morphext starts (it flips in from opacity 0);
+		   hold its place so the line does not change size when it does */
+		.text-rotater > .t-rotate:not(.morphext) { visibility: hidden; }
+		#slider .vertical-middle:not([style*="margin-top"]) {
+			position: absolute;
+			top: 50%;
+			width: 100%;
+			padding-top: 0;
+			padding-bottom: 0;
+			transform: translateY(-50%);
+		}
+		@media (min-width: 992px) {
+			/* transparent header: verticalMiddle() subtracts 70px from the height before halving it */
+			#slider .vertical-middle:not([style*="margin-top"]) { transform: translateY(calc(-50% + 35px)); }
+		}
+	</style>
 
 	<!-- Document Title
 	============================================= -->
@@ -24,7 +66,7 @@
 
 </head>
 
-<body class="stretched">
+<body class="stretched no-transition">
 
 	<!-- Document Wrapper
 	============================================= -->
@@ -442,7 +484,7 @@
 								<div class="top-cart-items">
 									<div class="top-cart-item clearfix">
 										<div class="top-cart-item-image">
-											<a href="#"><img src="images/shop/small/1.jpg" alt="Blue Round-Neck Tshirt" /></a>
+											<a href="#"><img src="images/shop/small/1.jpg" loading="lazy" decoding="async" alt="Blue Round-Neck Tshirt" /></a>
 										</div>
 										<div class="top-cart-item-desc">
 											<a href="#">Blue Round-Neck Tshirt</a>
@@ -452,7 +494,7 @@
 									</div>
 									<div class="top-cart-item clearfix">
 										<div class="top-cart-item-image">
-											<a href="#"><img src="images/shop/small/6.jpg" alt="Light Blue Denim Dress" /></a>
+											<a href="#"><img src="images/shop/small/6.jpg" loading="lazy" decoding="async" alt="Light Blue Denim Dress" /></a>
 										</div>
 										<div class="top-cart-item-desc">
 											<a href="#">Light Blue Denim Dress</a>
@@ -485,7 +527,7 @@
 
 		</header><!-- #header end -->
 
-		<section id="slider" class="slider-element slider-parallax" style="background: url('images/landing/landing1.jpg') no-repeat; background-size: cover" data-height-xl="600" data-height-lg="500" data-height-md="400" data-height-sm="300" data-height-xs="250">
+		<section id="slider" class="slider-element slider-parallax" style="background: url('images/landing/landing1.webp') no-repeat; background-size: cover" data-height-xl="600" data-height-lg="500" data-height-md="400" data-height-sm="300" data-height-xs="250">
 			<div class="slider-parallax-inner">
 
 				<div class="container clearfix">
@@ -494,7 +536,7 @@
 						<div class="heading-block nobottommargin center">
 							<h1>
 								<span class="text-rotater nocolor" data-separator="|" data-rotate="flipInX" data-speed="3500">
-									Tao Cyber builds Information <span class="t-rotate">Systems|Intelligence|Networks|Security|Programs</span>
+									Tao Cyber builds Information <span class="t-rotate" data-phrases="Systems|Intelligence|Networks|Security|Programs">Systems</span>
 								</span>
 							</h1>
 							<span class="d-none d-md-block">Partner with our experts to mitigate risk and strengthen identity.</span>
@@ -612,7 +654,7 @@
 									<h3>Extensive Capabilities</h3>
 									<span>Consulting and Advisory with Digital Forensics</span>
 								</div>
-								<img src="images/others/mac-phone.png" alt="Image" class="alignleft" style="max-width: 320px;">
+								<img src="images/others/mac-phone.png" alt="Image" class="alignleft" style="max-width: 320px;" width="554" height="290" decoding="async">
 								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nemo rerum facilis deserunt maxime perspiciatis suscipit numquam ipsam, quisquam nesciunt, expedita voluptas et placeat odio nisi dolorum. Ab minus nam tenetur accusamus eligendi maiores natus ipsum ratione possimus a, nostrum atque!</p>
 								<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur tempora perferendis maiores saepe voluptatibus possimus, voluptatum laborum. Veritatis deleniti expedita veniam quo eum commodi laboriosam illo obcaecati sit in, illum saepe neque voluptas quis, ullam porro autem. Qui incidunt amet eum dolores expedita, sit laudantium, saepe. Nam tempore rerum, quibusdam est quia impedit rem unde nostrum voluptatum minus ipsa quam fugiat ullam voluptatibus neque accusamus modi eos veniam. Dolor, reiciendis.</p>
 							</div>
@@ -664,18 +706,18 @@
 					<h4 class="center">Meet our Clients</h4>
 
 					<ul class="clients-grid grid-6 bottommargin clearfix">
-						<li><a href="http://logofury.com/logo/enzo.html"><img src="images/clients/1.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com"><img src="images/clients/2.png" alt="Clients"></a></li>
-						<li><a href="http://logofaves.com/2014/03/grabbt/"><img src="images/clients/3.png" alt="Clients"></a></li>
-						<li><a href="http://logofaves.com/2014/01/ladera-granola/"><img src="images/clients/4.png" alt="Clients"></a></li>
-						<li><a href="http://logofaves.com/2014/02/hershel-farms/"><img src="images/clients/5.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com/logo/food-fight-radio.html"><img src="images/clients/6.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com"><img src="images/clients/7.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com/logo/up-travel.html"><img src="images/clients/8.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com/logo/caffi-bardi.html"><img src="images/clients/9.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com/logo/bignix-design.html"><img src="images/clients/10.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com/"><img src="images/clients/11.png" alt="Clients"></a></li>
-						<li><a href="http://logofury.com/"><img src="images/clients/12.png" alt="Clients"></a></li>
+						<li><a href="http://logofury.com/logo/enzo.html"><img src="images/clients/1.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com"><img src="images/clients/2.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofaves.com/2014/03/grabbt/"><img src="images/clients/3.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofaves.com/2014/01/ladera-granola/"><img src="images/clients/4.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofaves.com/2014/02/hershel-farms/"><img src="images/clients/5.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com/logo/food-fight-radio.html"><img src="images/clients/6.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com"><img src="images/clients/7.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com/logo/up-travel.html"><img src="images/clients/8.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com/logo/caffi-bardi.html"><img src="images/clients/9.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com/logo/bignix-design.html"><img src="images/clients/10.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com/"><img src="images/clients/11.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
+						<li><a href="http://logofury.com/"><img src="images/clients/12.png" alt="Clients" width="400" height="300" loading="lazy" decoding="async"></a></li>
 					</ul>
 
 				</div>
@@ -706,7 +748,7 @@
 
 							<div class="widget clearfix">
 
-								<img src="images/footer-widget-logo.png" alt="" class="footer-logo">
+								<img src="images/footer-widget-logo.png" alt="" class="footer-logo" width="114" height="23" loading="lazy" decoding="async">
 
 								<p>We believe in <strong>Simple</strong>, <strong>Creative</strong> &amp; <strong>Flexible</strong> Design Standards.</p>
 

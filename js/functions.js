@@ -3093,6 +3093,9 @@ var SEMICOLON = SEMICOLON || {};
 
 					var tRotater = $(this).find('.t-rotate');
 
+					// markup can carry just the first word (data-phrases holds the full list) so the first paint is final
+					if( tRotater.attr('data-phrases') ) { tRotater.text( tRotater.attr('data-phrases') ); }
+
 					tRotater.Morphext({
 						animation: trRotate,
 						separator: trSeparator,
